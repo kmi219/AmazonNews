@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#111827">
+<meta name="description" content="Amazonアソシエイト向けセール情報ダッシュボード">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>Amazon Sale Hub</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1020;--panel:#151d30;--panel2:#1c2940;--line:#2b3952;--txt:#eef3ff;--muted:#a8b5ca;--accent:#ffb454;--blue:#79b8ff;--green:#78d6a3}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#101a30,#090e19 55%);color:var(--txt);font-family:system-ui,-apple-system,"Noto Sans JP",sans-serif;padding:env(safe-area-inset-top) 14px calc(24px + env(safe-area-inset-bottom));}
+header{max-width:760px;margin:0 auto;padding:22px 4px 14px}h1{font-size:24px;margin:0 0 5px;letter-spacing:.2px}.sub{color:var(--muted);font-size:12px}
+main{max-width:760px;margin:auto}.top{display:flex;gap:10px;align-items:center;justify-content:space-between;margin:12px 0 16px}.pill{font-size:11px;color:#1a2434;background:var(--accent);padding:5px 9px;border-radius:20px;font-weight:800}
+button,a.btn{border:1px solid var(--line);background:var(--panel2);color:var(--txt);padding:11px 13px;border-radius:12px;text-decoration:none;font-weight:650;font-size:13px;display:inline-flex;align-items:center;justify-content:center;gap:6px;cursor:pointer}
+button.primary,a.primary{background:var(--accent);color:#24180b;border-color:var(--accent)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card{background:rgba(21,29,48,.94);border:1px solid var(--line);border-radius:17px;padding:15px;min-width:0}.card h2{font-size:15px;margin:0 0 7px}.card p{font-size:12px;color:var(--muted);line-height:1.6;margin:0 0 12px}.wide{grid-column:1/-1}
+.stat{font-size:21px;font-weight:800}.muted{color:var(--muted);font-size:11px}.section{margin:22px 0 10px;font-size:16px}.links{display:grid;grid-template-columns:1fr 1fr;gap:8px}.links a{min-height:52px;text-align:left;justify-content:flex-start}.tag{display:inline-block;font-size:10px;padding:4px 7px;border-radius:8px;background:#273751;color:#c8ddff;margin-bottom:8px}
+.notice{border-left:3px solid var(--accent);padding:10px 12px;background:#201f25;border-radius:8px;color:#e7d9c6;font-size:12px;line-height:1.6}
+input,textarea,select{width:100%;background:#0e1627;border:1px solid var(--line);border-radius:10px;color:var(--txt);padding:11px;font:inherit;font-size:13px}
+textarea{min-height:90px;resize:vertical}.row{display:flex;gap:8px}.row>*{flex:1}.item{padding:11px 0;border-bottom:1px solid var(--line)}.item:last-child{border:0}.item strong{font-size:13px}.item small{display:block;color:var(--muted);font-size:11px;margin-top:4px}
+nav{position:sticky;bottom:0;background:rgba(11,16,32,.94);backdrop-filter:blur(12px);padding:10px 0 calc(8px + env(safe-area-inset-bottom));display:flex;justify-content:space-around;max-width:760px;margin:18px auto 0;border-top:1px solid var(--line)}
+nav a{color:var(--muted);text-decoration:none;font-size:11px;text-align:center;padding:4px}
+footer{color:var(--muted);font-size:10px;line-height:1.6;margin:18px 2px}
+@media(min-width:600px){body{padding-left:24px;padding-right:24px}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.wide{grid-column:span 3}}
+</style>
+</head>
+<body>
+<header>
+  <div class="sub">AFFILIATE TOOL / JAPAN</div>
+  <h1>Amazon Sale Hub</h1>
+  <div class="sub">セール情報・記事ネタをまとめる個人用ダッシュボード</div>
+  <div class="top"><span class="pill">AMAZON.CO.JP</span><button id="installBtn" hidden>＋ ホーム画面に追加</button></div>
+</header>
+<main>
+  <section class="grid">
+    <div class="card">
+      <span class="tag">セール情報</span>
+      <div class="stat">公式ページ</div>
+      <p>開催中のセールやタイムセールをAmazonで確認。</p>
+      <a class="btn primary" href="https://www.amazon.co.jp/events" target="_blank" rel="noopener">セール会場を開く ↗</a>
+    </div>
+    <div class="card">
+      <span class="tag">開催状況</span>
+      <div class="stat" id="today">----</div>
+      <p>このアプリ自体はセール日程を自動取得しません。公式発表を確認してください。</p>
+      <a class="btn" href="https://www.amazon.co.jp/gp/goldbox" target="_blank" rel="noopener">タイムセール ↗</a>
+    </div>
+    <div class="card wide">
+      <span class="tag">重要</span>
+      <div class="notice">セール日程・割引率・在庫は変動します。この画面に未確認のセール情報を表示しない設計です。最新情報はAmazon公式ページで確認してください。</div>
+    </div>
+  </section>
+
+  <h2 class="section" id="categories">ジャンル別チェック</h2>
+  <section class="links">
+    <a class="btn" href="https://www.amazon.co.jp/s?k=ゲーミングマウス" target="_blank" rel="noopener">🖱 ゲーミングマウス</a>
+    <a class="btn" href="https://www.amazon.co.jp/s?k=ゲーミングキーボード" target="_blank" rel="noopener">⌨ ゲーミングキーボード</a>
+    <a class="btn" href="https://www.amazon.co.jp/s?k=ゲーミングヘッドセット" target="_blank" rel="noopener">🎧 ヘッドセット</a>
+    <a class="btn" href="https://www.amazon.co.jp/s?k=ゲーミングモニター" target="_blank" rel="noopener">🖥 モニター</a>
+    <a class="btn" href="https://www.amazon.co.jp/s?k=CPU" target="_blank" rel="noopener">⚙ CPU</a>
+    <a class="btn" href="https://www.amazon.co.jp/s?k=グラフィックボード" target="_blank" rel="noopener">🎮 GPU</a>
+    <a class="btn" href="https://www.amazon.co.jp/s?k=SSD+NVMe" target="_blank" rel="noopener">💾 SSD</a>
+    <a class="btn" href="https://www.amazon.co.jp/s?k=メモリ+DDR5" target="_blank" rel="noopener">🧠 メモリ</a>
+  </section>
+
+  <h2 class="section" id="ideas">記事ネタメモ</h2>
+  <section class="card">
+    <p>気になる商品・セール・記事案を端末内に保存できます（このブラウザ内のみ）。</p>
+    <input id="memoTitle" placeholder="例：ブラックフライデー向けゲーミングマウス比較">
+    <div style="height:8px"></div>
+    <textarea id="memoBody" placeholder="商品名、通常価格、セール価格、選ぶ理由、注意点、記事公開予定など"></textarea>
+    <div style="height:8px"></div>
+    <button class="primary" id="saveMemo">メモを保存</button>
+    <div id="memoList" style="margin-top:12px"></div>
+  </section>
+
+  <h2 class="section" id="links">公式・確認先</h2>
+  <section class="links">
+    <a class="btn" href="https://www.amazon.co.jp/events" target="_blank" rel="noopener">Amazon セール</a>
+    <a class="btn" href="https://www.amazon.co.jp/gp/goldbox" target="_blank" rel="noopener">タイムセール</a>
+    <a class="btn" href="https://www.amazon.co.jp/amazonprime" target="_blank" rel="noopener">Prime会員情報</a>
+    <a class="btn" href="https://affiliate.amazon.co.jp/" target="_blank" rel="noopener">アソシエイト・セントラル</a>
+  </section>
+  <footer>このアプリは非公式の個人用ツールです。Amazon.co.jpとは提携・公認関係にありません。商品価格・割引・在庫・紹介料率を自動取得または保証するものではありません。リンク先の表示・利用条件はAmazonの最新情報に従ってください。</footer>
+</main>
+<nav>
+  <a href="#">⌂<br>ホーム</a><a href="#categories">▦<br>ジャンル</a><a href="#ideas">✎<br>記事メモ</a><a href="#links">↗<br>公式リンク</a>
+</nav>
+<script>
+document.getElementById('today').textContent = new Intl.DateTimeFormat('ja-JP',{month:'numeric',day:'numeric',weekday:'short'}).format(new Date());
+const title=document.getElementById('memoTitle'), body=document.getElementById('memoBody'), list=document.getElementById('memoList');
+function load(){let a=[];try{a=JSON.parse(localStorage.getItem('saleHubMemos')||'[]')}catch(e){}list.innerHTML='';if(!a.length){list.innerHTML='<div class="muted">保存したメモはまだありません。</div>';return}
+a.forEach((m,i)=>{const d=document.createElement('div');d.className='item';const s=document.createElement('strong');s.textContent=m.title;const p=document.createElement('small');p.textContent=m.body;const del=document.createElement('button');del.textContent='削除';del.style.marginTop='8px';del.onclick=()=>{a.splice(i,1);localStorage.setItem('saleHubMemos',JSON.stringify(a));load()};d.append(s,p,del);list.append(d)})}
+document.getElementById('saveMemo').onclick=()=>{if(!title.value.trim())return alert('タイトルを入力してください');let a=JSON.parse(localStorage.getItem('saleHubMemos')||'[]');a.unshift({title:title.value.trim(),body:body.value.trim(),created:new Date().toISOString()});localStorage.setItem('saleHubMemos',JSON.stringify(a));title.value='';body.value='';load()};
+load();
+let installPrompt;const ib=document.getElementById('installBtn');window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;ib.hidden=false});ib.onclick=async()=>{if(installPrompt){installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;ib.hidden=true}};
+if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body></html>
