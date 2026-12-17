@@ -19,3 +19,6 @@ database_id = "b5b42079-d95b-4087-bb88-8c16ebc3bf06"
 
 [triggers]
 crons = ["0 * * * *"]
+
+[vars]
+PARTNER_TAG = "kmi219-22"
