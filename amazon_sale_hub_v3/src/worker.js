@@ -206,6 +206,12 @@ async function getNotifications(env) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    if (url.pathname === "/api/debug-config") {
+  return json({
+    adminKeyConfigured: Boolean(env.ADMIN_KEY),
+    adminKeyLength: env.ADMIN_KEY?.length || 0
+  });
+}
     if (url.pathname === "/api/health") return json({ ok: true, service: "Amazon Sale Hub", api: "Creators API + Amazon official RSS" });
     if (url.pathname === "/api/feed" && request.method === "GET") return getFeed(env);
     if (url.pathname === "/api/announcements" && request.method === "GET") return getAnnouncements(env);
